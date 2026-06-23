@@ -1,0 +1,15 @@
+node_modules
+apps/*/node_modules
+apps/*/dist
+dist
+.vite
+.turbo
+coverage
+artifacts
+.tmp-*
+*.log
+.DS_Store
+.git
+.env
+.env.local
+data

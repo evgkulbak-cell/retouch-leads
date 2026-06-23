@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: retouch-leads-postgres
+    environment:
+      POSTGRES_DB: retouch_leads
+      POSTGRES_USER: retouch
+      POSTGRES_PASSWORD: retouch_local_password
+    ports:
+      - "54329:5432"
+    volumes:
+      - retouch_postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: retouch-leads-redis
+    ports:
+      - "6389:6379"
+
+volumes:
+  retouch_postgres:
+

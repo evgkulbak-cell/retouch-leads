@@ -1,0 +1,77 @@
+services:
+  - type: web
+    name: retouch-leads-bot
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    disk:
+      name: retouch-leads-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PRODUCTION_RUNTIME_MODE
+        value: container
+      - key: CONTAINER
+        value: "true"
+      - key: BOT_DRY_RUN
+        value: "false"
+      - key: BOT_AUTO_POST_ENABLED
+        value: "true"
+      - key: BOT_AUTO_POST_COLLECT
+        value: "true"
+      - key: BOT_AUTO_POST_FAST_INTERVAL_SECONDS
+        value: "30"
+      - key: BOT_AUTO_POST_MARKET_INTERVAL_SECONDS
+        value: "30"
+      - key: BOT_AUTO_POST_THREADS_INTERVAL_SECONDS
+        value: "240"
+      - key: BOT_AUTO_POST_SEND_INTERVAL_SECONDS
+        value: "5"
+      - key: BOT_AUTO_POST_MIN_SCORE
+        value: "35"
+      - key: BOT_AUTO_POST_MAX_AGE_HOURS
+        value: "72"
+      - key: BOT_AUTO_POST_INCLUDE_UNKNOWN_DATES
+        value: "false"
+      - key: BOT_AUTO_POST_EXCLUDE_SOURCE_IDS
+        value: upwork-photo-jobs,fiverr-photo-briefs,freelancer-projects,guru-photo-retouch-jobs,truelancer-photo-editing,peopleperhour-image-editing,workana-photo-editing,designcrowd-photoshop-jobs,onlinejobsph-photo-jobs
+      - key: PRODUCTION_EVENT_INGEST_READY
+        value: "false"
+      - key: PRODUCTION_MIN_FEEDBACK_EVENTS
+        value: "20"
+      - key: PRODUCTION_MIN_FEEDBACK_SOURCES
+        value: "3"
+      - key: PRODUCTION_MIN_FEEDBACK_GOOD_RATE
+        value: "0.5"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ALLOWED_USER_IDS
+        sync: false
+      - key: TELEGRAM_TARGET_CHAT_ID
+        sync: false
+      - key: TELEGRAM_FEEDBACK_USER_IDS
+        sync: false
+      - key: TELEGRAM_FEEDBACK_DESTINATION_IDS
+        sync: false
+      - key: INGEST_WEBHOOK_TOKEN
+        sync: false
+      - key: CUSTOM_RETOUCH_FEED_URLS
+        sync: false
+      - key: BRAVE_SEARCH_API_KEY
+        sync: false
+      - key: FIRECRAWL_API_KEY
+        sync: false
+      - key: THREADS_ACCESS_TOKEN
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: JOOBLE_API_KEY
+        sync: false
+      - key: SUPERJOB_API_APP_ID
+        sync: false

@@ -1,0 +1,21 @@
+[Unit]
+Description=Retouch Leads bot stack
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/retouch-leads
+Environment=NODE_ENV=production
+Environment=PRODUCTION_RUNTIME_MODE=vps
+EnvironmentFile=/opt/retouch-leads/.env
+ExecStart=/usr/bin/npm run bot:stack:prod
+Restart=always
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=20
+User=retouch
+Group=retouch
+
+[Install]
+WantedBy=multi-user.target
